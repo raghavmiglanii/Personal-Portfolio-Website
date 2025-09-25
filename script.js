@@ -1,18 +1,4 @@
 // Terminal-style loading animation and portfolio reveal
-// Wait for the DOM to load
-document.addEventListener("DOMContentLoaded", () => {
-    const loadingScreen = document.querySelector(".loading-screen");
-    const mainContent = document.querySelector(".main-content");
-
-    // Simulate loading completion (e.g., after 3 seconds)
-    setTimeout(() => {
-        // Hide the loading screen
-        loadingScreen.style.display = "none";
-
-        // Show the main content
-        mainContent.classList.add("visible");
-    }, 3000); // Adjust the timeout duration as needed
-});
 document.addEventListener('DOMContentLoaded', function() {
     const loadingSection = document.getElementById('loading-section');
     const mainContent = document.getElementById('main-content');
