@@ -1,25 +1,24 @@
 // Terminal-style loading animation and portfolio reveal
-// Typing animation for "Raghav Miglani"
-document.addEventListener("DOMContentLoaded", () => {
-    const nameElement = document.querySelector(".typing-name");
-    const nameText = "Raghav Miglani";
-    let index = 0;
-
-    // Add a delay before typing starts
-    setTimeout(() => {
-        const typingInterval = setInterval(() => {
-            if (index < nameText.length) {
-                nameElement.textContent += nameText[index];
-                index++;
-            } else {
-                clearInterval(typingInterval);
-            }
-        }, 70); // Typing speed: 70ms per character
-    }, 500); // Delay before typing starts: 500ms
-});
 document.addEventListener('DOMContentLoaded', function() {
     const loadingSection = document.getElementById('loading-section');
     const mainContent = document.getElementById('main-content');
+    
+    // Simulate terminal download process
+    function simulateDownload() {
+        // Show loading section initially
+        loadingSection.classList.remove('hidden');
+        mainContent.classList.add('hidden');
+        
+        // After loading animation completes, show main content
+        setTimeout(() => {
+            loadingSection.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            mainContent.classList.add('visible');
+            
+            // Start typing animations for main content
+            startTypingAnimations();
+        }, 6000); // 6 seconds total loading time
+    }
     
     // Typing animation for commands
     function typeWriter(element, text, speed = 50) {
@@ -291,78 +290,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 7000); // After loading + 1 second
     }
     
-    // Modern SPA JS
-    function initSpa() {
-        setupNavToggle();
-        setupScrollSpy();
-        setupSmoothScroll();
-        setupAvatarSkeleton();
-        setupResume();
-    }
-
-    function setupNavToggle() {
-        const toggle = document.querySelector('.nav-toggle');
-        const menu = document.getElementById('nav-menu');
-        if (!toggle || !menu) return;
-        toggle.addEventListener('click', () => {
-            const expanded = toggle.getAttribute('aria-expanded') === 'true';
-            toggle.setAttribute('aria-expanded', String(!expanded));
-            menu.classList.toggle('open');
-        });
-        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-            menu.classList.remove('open');
-            toggle.setAttribute('aria-expanded', 'false');
-        }));
-    }
-
-    function setupSmoothScroll() {
-        document.querySelectorAll('a[href^="#"]').forEach(link => {
-            link.addEventListener('click', e => {
-                const targetId = link.getAttribute('href').substring(1);
-                const target = document.getElementById(targetId);
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    }
-
-    function setupScrollSpy() {
-        const sections = document.querySelectorAll('main section[id]');
-        const links = document.querySelectorAll('.nav-menu a[href^="#"]');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
-                }
-            });
-        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
-        sections.forEach(s => observer.observe(s));
-    }
-
-    function setupAvatarSkeleton() {
-        const avatar = document.querySelector('.avatar');
-        const skeleton = document.querySelector('.avatar-skeleton');
-        if (!avatar || !skeleton) return;
-        avatar.addEventListener('load', () => {
-            skeleton.style.display = 'none';
-            avatar.style.opacity = '1';
-        });
-    }
-
-    function setupResume() {
-        document.querySelectorAll('[data-action="resume"]').forEach(el => {
-            el.addEventListener('click', (e) => {
-                const resumeUrl = '#'; // TODO: replace with actual resume URL
-                if (resumeUrl === '#') return; // keep default link if not set
-                e.preventDefault();
-                window.open(resumeUrl, '_blank', 'noopener');
-            });
-        });
-    }
-
-    // Initialize both legacy effects and new SPA behavior safely
-    try { init(); } catch (e) { /* ignore if legacy not present */ }
-    initSpa();
+    // Start the application
+    init();
 });
